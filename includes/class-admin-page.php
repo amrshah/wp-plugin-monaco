@@ -70,6 +70,20 @@ class WP_Monaco_Admin_Page {
             true
         );
         
+        // Pass config to JavaScript - MUST be on first script
+        $settings = get_option( 'wp_monaco_settings', array() );
+        
+        wp_localize_script( 'wp-monaco-api-client', 'wpMonacoConfig', array(
+            'apiUrl' => rest_url( 'wp-monaco/v1/fs' ),
+            'nonce' => wp_create_nonce( 'wp_rest' ),
+            'allowedFolders' => isset( $settings['allowed_folders'] ) ? $settings['allowed_folders'] : array(),
+            'theme' => isset( $settings['editor_theme'] ) ? $settings['editor_theme'] : 'vs-dark',
+            'fontSize' => isset( $settings['font_size'] ) ? $settings['font_size'] : 14,
+            'autoSave' => isset( $settings['auto_save'] ) ? $settings['auto_save'] : true,
+            'autoSaveDelay' => isset( $settings['auto_save_delay'] ) ? $settings['auto_save_delay'] : 1000,
+            'allowedOperations' => isset( $settings['allowed_operations'] ) ? $settings['allowed_operations'] : array(),
+        ) );
+        
         wp_enqueue_script(
             'wp-monaco-file-explorer',
             WP_MONACO_PLUGIN_URL . 'assets/js/file-explorer.js',
@@ -93,20 +107,6 @@ class WP_Monaco_Admin_Page {
             array(),
             WP_MONACO_VERSION
         );
-        
-        // Pass config to JavaScript
-        $settings = get_option( 'wp_monaco_settings', array() );
-        
-        wp_localize_script( 'wp-monaco-editor', 'wpMonacoConfig', array(
-            'apiUrl' => rest_url( 'wp-monaco/v1/fs' ),
-            'nonce' => wp_create_nonce( 'wp_rest' ),
-            'allowedFolders' => isset( $settings['allowed_folders'] ) ? $settings['allowed_folders'] : array(),
-            'theme' => isset( $settings['editor_theme'] ) ? $settings['editor_theme'] : 'vs-dark',
-            'fontSize' => isset( $settings['font_size'] ) ? $settings['font_size'] : 14,
-            'autoSave' => isset( $settings['auto_save'] ) ? $settings['auto_save'] : true,
-            'autoSaveDelay' => isset( $settings['auto_save_delay'] ) ? $settings['auto_save_delay'] : 1000,
-            'allowedOperations' => isset( $settings['allowed_operations'] ) ? $settings['allowed_operations'] : array(),
-        ) );
     }
     
     /**

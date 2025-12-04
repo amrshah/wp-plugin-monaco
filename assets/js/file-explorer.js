@@ -15,8 +15,10 @@
          * Initialize file explorer
          */
         init: function () {
-            this.loadAllowedFolders();
+            console.log('WP Monaco File Explorer initializing...');
+            console.log('Config:', wpMonacoConfig);
             this.bindEvents();
+            this.loadAllowedFolders();
         },
 
         /**
@@ -26,12 +28,25 @@
             var self = this;
             var $tree = $('#wp-monaco-file-tree');
 
+            console.log('Loading allowed folders...');
+
+            // Clear existing content (including loading spinner)
             $tree.empty();
 
-            if (!wpMonacoConfig.allowedFolders || wpMonacoConfig.allowedFolders.length === 0) {
-                $tree.html('<div class="wp-monaco-no-folders"><p>No folders configured. Please configure allowed folders in settings.</p></div>');
+            // Check if config is available
+            if (typeof wpMonacoConfig === 'undefined') {
+                console.error('wpMonacoConfig is not defined!');
+                $tree.html('<div class="wp-monaco-error"><p>Configuration error. Please refresh the page.</p></div>');
                 return;
             }
+
+            if (!wpMonacoConfig.allowedFolders || wpMonacoConfig.allowedFolders.length === 0) {
+                console.warn('No allowed folders configured');
+                $tree.html('<div class="wp-monaco-no-folders"><p>No folders configured. Please configure allowed folders in <a href="admin.php?page=wp-monaco-settings">Settings</a>.</p></div>');
+                return;
+            }
+
+            console.log('Allowed folders:', wpMonacoConfig.allowedFolders);
 
             var $list = $('<ul class="wp-monaco-folder-list"></ul>');
 
@@ -47,6 +62,7 @@
             });
 
             $tree.append($list);
+            console.log('File explorer loaded successfully');
         },
 
         /**
@@ -101,9 +117,13 @@
                     $children.html('<li class="wp-monaco-loading"><span class="spinner is-active"></span></li>');
                     $children.show();
 
+                    console.log('Loading folder:', path);
+
                     WPMonacoAPI.list(path).done(function (items) {
+                        console.log('Folder loaded:', path, items);
                         self.renderFolderContents($children, items, path);
                     }).fail(function (error) {
+                        console.error('Failed to load folder:', path, error);
                         $children.html('<li class="wp-monaco-error">Error loading folder</li>');
                         WPMonacoAPI.showError(error.responseJSON ? error.responseJSON.message : 'Failed to load folder');
                     });
@@ -178,6 +198,7 @@
 
     // Initialize on document ready
     $(document).ready(function () {
+        console.log('Document ready, initializing file explorer...');
         WPMonacoFileExplorer.init();
     });
 
