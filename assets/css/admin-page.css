@@ -1,0 +1,311 @@
+/**
+ * Monaco Editor Admin Page Styles
+ *
+ * @package WP_Monaco_Editor
+ */
+
+/* Main Container */
+.wp-monaco-wrap {
+    margin: -20px -20px -12px -12px;
+    height: calc(100vh - 32px);
+    background: #1e1e1e;
+}
+
+.wp-monaco-container {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+.wp-monaco-sidebar {
+    width: 300px;
+    background: #252526;
+    border-right: 1px solid #3e3e42;
+    display: flex;
+    flex-direction: column;
+    color: #cccccc;
+}
+
+.wp-monaco-sidebar-header {
+    padding: 15px;
+    border-bottom: 1px solid #3e3e42;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wp-monaco-sidebar-header h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cccccc;
+}
+
+.wp-monaco-sidebar-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.wp-monaco-refresh {
+    padding: 4px 8px;
+    min-height: 0;
+    line-height: 1;
+}
+
+.wp-monaco-refresh .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.wp-monaco-file-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+/* File Tree */
+.wp-monaco-folder-list,
+.wp-monaco-folder-children {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wp-monaco-folder-item,
+.wp-monaco-file-item {
+    padding: 5px 15px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.wp-monaco-folder-item:hover,
+.wp-monaco-file-item:hover {
+    background: #2a2d2e;
+}
+
+.wp-monaco-file-item.selected {
+    background: #094771;
+}
+
+.wp-monaco-folder-toggle {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.wp-monaco-folder-icon,
+.wp-monaco-file-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #c5c5c5;
+}
+
+.wp-monaco-folder-name,
+.wp-monaco-file-name {
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.wp-monaco-folder-children {
+    padding-left: 20px;
+    display: none;
+}
+
+.wp-monaco-folder-item.open > .wp-monaco-folder-children {
+    display: block;
+}
+
+.wp-monaco-loading,
+.wp-monaco-empty,
+.wp-monaco-error {
+    padding: 5px 15px;
+    font-size: 12px;
+    color: #858585;
+}
+
+.wp-monaco-no-folders {
+    padding: 20px;
+    text-align: center;
+    color: #858585;
+}
+
+/* Main Editor Area */
+.wp-monaco-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+}
+
+/* Tabs */
+.wp-monaco-tabs {
+    background: #2d2d2d;
+    border-bottom: 1px solid #3e3e42;
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+    overflow-x: auto;
+}
+
+.wp-monaco-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #2d2d2d;
+    border-right: 1px solid #3e3e42;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.wp-monaco-tab:hover {
+    background: #1e1e1e;
+}
+
+.wp-monaco-tab.active {
+    background: #1e1e1e;
+    border-bottom: 2px solid #007acc;
+}
+
+.wp-monaco-tab.modified .wp-monaco-tab-name::after {
+    content: ' •';
+    color: #007acc;
+}
+
+.wp-monaco-tab-name {
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.wp-monaco-tab-close {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #858585;
+    transition: color 0.2s;
+}
+
+.wp-monaco-tab-close:hover {
+    color: #cccccc;
+}
+
+/* Welcome Screen */
+.wp-monaco-welcome {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e1e1e;
+    z-index: 10;
+}
+
+.wp-monaco-welcome-content {
+    text-align: center;
+    color: #858585;
+}
+
+.wp-monaco-welcome-content .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.wp-monaco-welcome-content h2 {
+    color: #cccccc;
+    font-size: 24px;
+    margin: 0 0 10px 0;
+}
+
+.wp-monaco-welcome-content p {
+    font-size: 14px;
+}
+
+/* Editor Container */
+.wp-monaco-editor-container {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Status Bar */
+.wp-monaco-statusbar {
+    height: 22px;
+    background: #007acc;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    font-size: 12px;
+}
+
+.wp-monaco-statusbar-left,
+.wp-monaco-statusbar-right {
+    display: flex;
+    gap: 15px;
+}
+
+/* Notifications */
+.wp-monaco-wrap .notice {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Scrollbar Styling */
+.wp-monaco-file-tree::-webkit-scrollbar,
+.wp-monaco-tabs::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.wp-monaco-file-tree::-webkit-scrollbar-track,
+.wp-monaco-tabs::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.wp-monaco-file-tree::-webkit-scrollbar-thumb,
+.wp-monaco-tabs::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 5px;
+}
+
+.wp-monaco-file-tree::-webkit-scrollbar-thumb:hover,
+.wp-monaco-tabs::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .wp-monaco-sidebar {
+        width: 250px;
+    }
+    
+    .wp-monaco-wrap {
+        margin: -46px -10px -10px -10px;
+        height: calc(100vh - 46px);
+    }
+}
+
+/* Loading Spinner */
+.wp-monaco-loading .spinner {
+    float: none;
+    margin: 0 auto;
+}
